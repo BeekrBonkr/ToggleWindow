@@ -1,0 +1,9 @@
+{
+    "uuid": "toggle-window@beekrbonkr.github.io",
+    "name": "Toggle Window",
+    "description": "Throw the focused window to your other monitor with one shortcut. Works on Wayland and X11, leaves fullscreen windows alone, cycles through three or more monitors, and can swap or gather every window between monitors. Placement, pointer and on-screen feedback are configurable.",
+    "shell-version": ["48", "49", "50", "51"],
+    "url": "https://github.com/BeekrBonkr/ToggleWindow",
+    "settings-schema": "org.gnome.shell.extensions.toggle-window",
+    "gettext-domain": "toggle-window@beekrbonkr.github.io"
+}

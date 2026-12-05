@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <enum id="org.gnome.shell.extensions.toggle-window.direction">
+    <value nick="next" value="0"/>
+    <value nick="previous" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.toggle-window.monitor-order">
+    <value nick="layout" value="0"/>
+    <value nick="index" value="1"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.toggle-window.placement">
+    <value nick="relative" value="0"/>
+    <value nick="center" value="1"/>
+    <value nick="same-offset" value="2"/>
+  </enum>
+  <enum id="org.gnome.shell.extensions.toggle-window.gather-target">
+    <value nick="pointer" value="0"/>
+    <value nick="focused" value="1"/>
+    <value nick="primary" value="2"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.toggle-window" path="/org/gnome/shell/extensions/toggle-window/">
+
+    <!-- ==================== Shortcuts ==================== -->
+
+    <key name="kb-toggle-window" type="as">
+      <default><![CDATA[['<Super><Alt>m']]]></default>
+      <summary>Move the focused window to the other monitor</summary>
+      <description>With two monitors this toggles between them. With more, it steps in the direction set by "direction".</description>
+    </key>
+    <key name="kb-toggle-window-reverse" type="as">
+      <default>[]</default>
+      <summary>Move the focused window the opposite way</summary>
+      <description>Steps against "direction". Only useful with three or more monitors. Unbound by default.</description>
+    </key>
+    <key name="kb-swap-monitors" type="as">
+      <default>[]</default>
+      <summary>Swap all windows between two monitors</summary>
+      <description>Windows on the focused window's monitor and the next one trade places. Only the current workspace is touched, plus windows shown on every workspace. Unbound by default.</description>
+    </key>
+    <key name="kb-gather-windows" type="as">
+      <default>[]</default>
+      <summary>Gather all windows onto one monitor</summary>
+      <description>Moves every window on the current workspace to the monitor chosen by "gather-target". Unbound by default.</description>
+    </key>
+
+    <!-- ==================== Behavior ==================== -->
+
+    <key name="direction" enum="org.gnome.shell.extensions.toggle-window.direction">
+      <default>'next'</default>
+      <summary>Which way the main shortcut steps</summary>
+      <description>"next" goes left to right (or by monitor number), "previous" the other way. With two monitors both just toggle.</description>
+    </key>
+    <key name="monitor-order" enum="org.gnome.shell.extensions.toggle-window.monitor-order">
+      <default>'layout'</default>
+      <summary>How monitors are ordered</summary>
+      <description>"layout" orders them by position, left to right and then top to bottom. "index" uses the order GNOME numbers them in.</description>
+    </key>
+    <key name="wrap-around" type="b">
+      <default>true</default>
+      <summary>Wrap from the last monitor to the first</summary>
+      <description>When off, the shortcut does nothing on the last monitor in the chosen direction.</description>
+    </key>
+    <key name="skip-fullscreen" type="b">
+      <default>true</default>
+      <summary>Leave fullscreen windows alone</summary>
+      <description>A fullscreen video or game is not moved, so a stray key press cannot throw it to the other screen.</description>
+    </key>
+    <key name="skip-maximized" type="b">
+      <default>false</default>
+      <summary>Leave maximized windows alone</summary>
+      <description>When on, maximized windows are not moved either.</description>
+    </key>
+    <key name="include-minimized" type="b">
+      <default>false</default>
+      <summary>Include minimized windows when swapping and gathering</summary>
+      <description>When off, minimized windows stay where they are.</description>
+    </key>
+
+    <key name="gather-target" enum="org.gnome.shell.extensions.toggle-window.gather-target">
+      <default>'pointer'</default>
+      <summary>Which monitor gathered windows go to</summary>
+      <description>"pointer" is the monitor under the mouse, "focused" the focused window's monitor, "primary" the primary monitor.</description>
+    </key>
+
+    <!-- ==================== Placement ==================== -->
+
+    <key name="placement" enum="org.gnome.shell.extensions.toggle-window.placement">
+      <default>'relative'</default>
+      <summary>Where a moved window lands</summary>
+      <description>"relative" keeps the same relative spot and scales with the monitor (GNOME's own behavior). "center" centers it on the target monitor. "same-offset" keeps the same distance from the monitor's top-left corner without scaling. Maximized and tiled windows always stay maximized or tiled.</description>
+    </key>
+    <key name="fit-to-monitor" type="b">
+      <default>true</default>
+      <summary>Shrink windows that are larger than the target monitor</summary>
+      <description>Keeps the whole window on screen when moving to a smaller monitor. Applies to the "center" and "same-offset" placements.</description>
+    </key>
+    <key name="refocus-window" type="b">
+      <default>true</default>
+      <summary>Keep the moved window focused</summary>
+      <description>Activates the window again after the move, so focus follows it to the other monitor.</description>
+    </key>
+    <key name="warp-pointer" type="b">
+      <default>false</default>
+      <summary>Move the pointer with the window</summary>
+      <description>Puts the mouse pointer in the middle of the window after it moves.</description>
+    </key>
+
+    <!-- ==================== Feedback ==================== -->
+
+    <key name="show-osd" type="b">
+      <default>false</default>
+      <summary>Show an on-screen popup on the target monitor</summary>
+      <description>Shows a display icon and the monitor number on the monitor the window moved to.</description>
+    </key>
+  </schema>
+</schemalist>
